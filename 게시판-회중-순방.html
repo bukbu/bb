@@ -815,14 +815,16 @@ body.dark-mode .schedule-people:not(.thursday-people):not(.wednesday-supervisor)
   border-radius: 7px;
 }
 
-/* 일반 신청인 버튼 */
-.schedule-people.thursday-people {
+/* 목요일 인원 버튼 */
+.schedule-people.thursday-people,
+.schedule-people.thursday-supervisor {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   padding: 6px;
 }
 
+/* 일반 신청인 버튼 */
 .schedule-people.thursday-people span {
   min-width: 0;
   min-height: 48px;
@@ -834,25 +836,30 @@ body.dark-mode .schedule-people:not(.thursday-people):not(.wednesday-supervisor)
   font-size: 20px;
   font-weight: 800;
   color: #18324a;
+  background: #e6f2fb;
   border: 0;
   border-radius: 7px;
   overflow-wrap: anywhere;
 }
 
 /* 순회 감독자 부부 버튼 */
-.schedule-people.thursday-people span.thursday-supervisor {
-  grid-column: auto;
-  min-height: 52px;
+.schedule-people.thursday-supervisor span {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   font-size: 22px;
   font-weight: 900;
+  color: #18324a;
   background: #F3D9A5;
+  border: 0;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
 }
-
-/* 일반 신청인 버튼 */
-.schedule-people.thursday-people span.thursday-applicant {
-  background: #e6f2fb;
-}
-
+  
 /* 오후 봉사 마련 없음 */
 .thursday-afternoon {
   gap: 8px;
@@ -1807,7 +1814,7 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     addLine(card, getB(rows, "5-3"), "thursday-activity");
 
     // 오전 인도자 부부
-    addPeople(card, rows, ["5-4"], "schedule-people thursday-people");
+   addPeople(card, rows, ["5-4"], "schedule-people thursday-people thursday-supervisor");
 
     // 오전 신청자
     addPeople(card, rows, ["5-5"], "schedule-people thursday-people");
@@ -1827,7 +1834,7 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     addLine(card, getB(rows, "5-9"), "thursday-activity");
 
     // 오후 인도자 부부
-    addPeople(card, rows, ["5-10"], "schedule-people thursday-people");
+   addPeople(card, rows, ["5-10"], "schedule-people thursday-people thursday-supervisor");
 
     // 양치는 방문 및 담당자
     addPeople(card, rows, ["5-11"], "schedule-people thursday-people");
