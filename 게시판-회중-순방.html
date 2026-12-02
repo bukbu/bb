@@ -1716,152 +1716,145 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
   }
 
 
+
   // 수요일
-{
-  const card = addCard(
-    container,
-    getB(rows, "4-1"),
-    getC(rows, "4-1")
-  );
+  {
+    const card = addCard(
+      container,
+      getB(rows, "4-1"),
+      ""
+    );
 
-  // 오전 봉사 마련 없음
-  const morning = makeElement("div", "wednesday-morning", "");
+    // 오전 시간 및 장소
+    addTimeButton(
+      card,
+      getB(rows, "4-2"),
+      getC(rows, "4-3"),
+      "wednesday-time"
+    );
 
-  morning.appendChild(
-    makeElement("span", "", getB(rows, "4-2") || "오전")
-  );
+    // 오전 인도자
+    if (getC(rows, "4-2")) {
+      card.appendChild(
+        makeElement("div", "leader", getC(rows, "4-2"))
+      );
+    }
 
-  morning.appendChild(
-    makeElement("span", "", getC(rows, "4-2") || "봉사 마련 없음")
-  );
+    // 오전 봉사 활동
+    addLine(card, getB(rows, "4-4"), "wednesday-activity");
 
-  card.appendChild(morning);
+    // 오전 인도자 부부
+    addPeople(
+      card, rows, ["4-5"],
+      "schedule-people wednesday-supervisor"
+    );
 
- // 오후 1:30 + 봉사 모임 장소
-addTimeButton(
-  card,
-  getB(rows, "4-3"),
-  getC(rows, "4-3"),
-  "wednesday-time"
-);
+    // 오전 신청자
+    addPeople(
+      card, rows, ["4-6", "4-7", "4-8", "4-9"],
+      "schedule-people wednesday-people"
+    );
 
-  // 재방문 / 성서 연구
-  addLine(card, getB(rows, "4-4"), "wednesday-activity");
+    // 오후 시간
+    addTimeButton(
+      card,
+      getB(rows, "4-10"),
+      "",
+      "wednesday-time"
+    );
 
-  // 순회 감독자 부부
-  addPeople(card, rows, ["4-5"], "schedule-people wednesday-supervisor");
+    // 오후 인도자
+    if (getC(rows, "4-10")) {
+      card.appendChild(
+        makeElement("div", "leader", getC(rows, "4-10"))
+      );
+    }
 
-  // 오솔잎 형제 / 오민아 자매
-  addPeople(card, rows, ["4-6"], "schedule-people wednesday-people");
+    // 오후 봉사 활동
+    addLine(card, getB(rows, "4-11"), "wednesday-activity");
 
-  // 한카이더 추가
-  addPeople(card, rows, ["4-7"], "schedule-people wednesday-people");
+    // 오후 인도자 부부
+    addPeople(
+      card, rows, ["4-12"],
+      "schedule-people wednesday-supervisor"
+    );
 
- // 오후 3:00 + 봉사 모임 장소
-addTimeButton(
-  card,
-  getB(rows, "4-8"),
-  getC(rows, "4-8"),
-  "wednesday-time"
-);
+    // 오후 신청자
+    addPeople(
+      card, rows, ["4-13"],
+      "schedule-people wednesday-people"
+    );
+  }
 
-  // 호별 방문
-  addLine(card, getB(rows, "4-9"), "wednesday-activity");
 
-  // 윤재원 형제 / 박여송 자매
-  addPeople(card, rows, ["4-10"], "schedule-people wednesday-supervisor");
-
-  // 신청인
-  addPeople(card, rows, ["4-11"], "schedule-people wednesday-people");
-
-  // 신청인
-  addPeople(card, rows, ["4-12"], "schedule-people wednesday-people");
-
-  // 신청인
-  addPeople(card, rows, ["4-13"], "schedule-people wednesday-people");
-}
- 
-   // 목요일
+  // 목요일
   {
     const card = addCard(
       container,
       getB(rows, "5-1"),
-      getC(rows, "5-1")
-    );
-
-   // 오전 9:45 + 봉사 모임 장소
-addTimeButton(
-  card,
-  getB(rows, "5-2"),
-  getC(rows, "5-2"),
-  "thursday-morning"
-);
-
-    // 공개증거 (전시대)
-    addLine(card, getB(rows, "5-3"), "thursday-activity");
-
-    // 첫 번째 신청자 그룹
-    const morningPeople = makeElement(
-      "div",
-      "schedule-people thursday-people",
       ""
     );
 
-    ["5-4", "5-5", "5-6", "5-7"].forEach(function(symbol) {
-      [getB(rows, symbol), getC(rows, symbol)].forEach(function(name) {
-        if (!name) return;
-
-        const isSupervisor = symbol === "5-4";
-
-        morningPeople.appendChild(
-          makeElement(
-            "span",
-            isSupervisor ? "thursday-supervisor" : "thursday-applicant",
-            name
-          )
-        );
-      });
-    });
-
-    card.appendChild(morningPeople);
-
-   // 오후 1:30 + 봉사 모임 장소
-addTimeButton(
-  card,
-  getB(rows, "5-8"),
-  getC(rows, "5-8"),
-  "thursday-morning"
-);
-
-    // 재방문 / 성서 연구
-    addLine(card, getB(rows, "5-9"), "thursday-activity");
-
-    // 두 번째 신청자 그룹
-    const afternoonPeople = makeElement(
-      "div",
-      "schedule-people thursday-people",
-      ""
+    // 오전 시간 및 장소
+    addTimeButton(
+      card,
+      getB(rows, "5-2"),
+      getC(rows, "5-3"),
+      "thursday-morning"
     );
 
-    ["5-10", "5-11", "5-12"].forEach(function(symbol) {
-      [getB(rows, symbol), getC(rows, symbol)].forEach(function(name) {
-        if (!name) return;
+    // 오전 인도자
+    if (getC(rows, "5-2")) {
+      card.appendChild(
+        makeElement("div", "leader", getC(rows, "5-2"))
+      );
+    }
 
-        const isSupervisor = symbol === "5-10";
+    // 오전 봉사 활동
+    addLine(card, getB(rows, "5-4"), "thursday-activity");
 
-        afternoonPeople.appendChild(
-          makeElement(
-            "span",
-            isSupervisor ? "thursday-supervisor" : "thursday-applicant",
-            name
-          )
-        );
-      });
-    });
+    // 오전 인도자 부부
+    addPeople(
+      card, rows, ["5-5"],
+      "schedule-people thursday-people"
+    );
 
-    card.appendChild(afternoonPeople);
+    // 오전 신청자
+    addPeople(
+      card, rows, ["5-6", "5-7", "5-8"],
+      "schedule-people thursday-people"
+    );
+
+    // 오후 시간
+    addTimeButton(
+      card,
+      getB(rows, "5-9"),
+      "",
+      "thursday-morning"
+    );
+
+    // 오후 인도자
+    if (getC(rows, "5-9")) {
+      card.appendChild(
+        makeElement("div", "leader", getC(rows, "5-9"))
+      );
+    }
+
+    // 오후 봉사 활동
+    addLine(card, getB(rows, "5-10"), "thursday-activity");
+
+    // 오후 인도자 부부
+    addPeople(
+      card, rows, ["5-11"],
+      "schedule-people thursday-people"
+    );
+
+    // 오후 신청자
+    addPeople(
+      card, rows, ["5-12", "5-13"],
+      "schedule-people thursday-people"
+    );
   }
-
 
   // 금요일
   {
