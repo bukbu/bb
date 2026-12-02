@@ -1240,6 +1240,15 @@ body.dark-mode .sunday-afternoon {
 .friday-card .friday-time .time-label,
 .saturday-time .time-label,
 .sunday-time .time-label {
+  
+  /* 수요일·목요일 시간 버튼 안의 인도자 */
+.wednesday-time .time-leader,
+.thursday-morning .time-leader {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
   flex-shrink: 0;
   font-size: 25px;
   font-weight: 900;
@@ -1483,7 +1492,7 @@ function makeElement(tag, className, text) {
 
 /* ===== 시간 + 장소 한 줄 버튼 ===== */
 
-function addTimeButton(parent, timeText, placeText, className) {
+function addTimeButton(parent, timeText, placeText, className, leaderText = "") {
 
   if (!timeText) return;
 
@@ -1496,6 +1505,18 @@ function addTimeButton(parent, timeText, placeText, className) {
       String(timeText).trim()
     )
   );
+
+  // 인도자 표시
+  if (leaderText && String(leaderText).trim()) {
+    button.appendChild(
+      makeElement(
+        "span",
+        "time-leader",
+        "인도자 : " + String(leaderText)
+          .replace(/^인도자\s*:\s*/, "").trim()
+      )
+    );
+  }
 
   if (placeText && String(placeText).trim()) {
 
@@ -1515,7 +1536,7 @@ function addTimeButton(parent, timeText, placeText, className) {
   }
 
   parent.appendChild(button);
-}  
+}
 
 function addLine(
   parent,
@@ -1715,8 +1736,6 @@ addLine(card, getB(rows, "3-2"), "schedule-activity");
 addLine(card, getB(rows, "3-3"), "schedule-activity");
   }
 
-
-
   // 수요일
   {
     const card = addCard(
@@ -1725,18 +1744,13 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
       ""
     );
 
-    // 오전 시간
+    // 오전 시간 + 인도자
     addTimeButton(
       card,
       getB(rows, "4-2"),
       "",
-      "wednesday-time"
-    );
-
-    // 오전 인도자
-    addLeader(
-      card,
-      getC(rows, "4-2").replace(/^인도자\s*:\s*/, "")
+      "wednesday-time",
+      getC(rows, "4-2")
     );
 
     // 오전 활동
@@ -1750,18 +1764,13 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     addPeople(card, rows, ["4-6"], "schedule-people wednesday-people");
     addPeople(card, rows, ["4-7"], "schedule-people wednesday-people");
 
-    // 오후 시간
+    // 오후 시간 + 인도자
     addTimeButton(
       card,
       getB(rows, "4-8"),
       "",
-      "wednesday-time"
-    );
-
-    // 오후 인도자
-    addLeader(
-      card,
-      getC(rows, "4-8").replace(/^인도자\s*:\s*/, "")
+      "wednesday-time",
+      getC(rows, "4-8")
     );
 
     // 오후 활동
@@ -1777,8 +1786,7 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     addPeople(card, rows, ["4-12"], "schedule-people wednesday-people");
   }
 
-
-  // 목요일
+   // 목요일
   {
     const card = addCard(
       container,
@@ -1786,18 +1794,13 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
       ""
     );
 
-    // 오전 시간
+    // 오전 시간 + 인도자
     addTimeButton(
       card,
       getB(rows, "5-2"),
       "",
-      "thursday-morning"
-    );
-
-    // 오전 인도자
-    addLeader(
-      card,
-      getC(rows, "5-2").replace(/^인도자\s*:\s*/, "")
+      "thursday-morning",
+      getC(rows, "5-2")
     );
 
     // 오전 활동
@@ -1811,18 +1814,13 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     addPeople(card, rows, ["5-6"], "schedule-people thursday-people");
     addPeople(card, rows, ["5-7"], "schedule-people thursday-people");
 
-    // 오후 시간
+    // 오후 시간 + 인도자
     addTimeButton(
       card,
       getB(rows, "5-8"),
       "",
-      "thursday-morning"
-    );
-
-    // 오후 인도자
-    addLeader(
-      card,
-      getC(rows, "5-8").replace(/^인도자\s*:\s*/, "")
+      "thursday-morning",
+      getC(rows, "5-8")
     );
 
     // 오후 활동
@@ -1837,7 +1835,6 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
     // 마지막 행
     addPeople(card, rows, ["5-12"], "schedule-people thursday-people");
   }
-
   
 
   // 금요일
