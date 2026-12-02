@@ -1717,7 +1717,6 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
 
 
 
-
   // 수요일
   {
     const card = addCard(
@@ -1726,48 +1725,56 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
       ""
     );
 
-    // 오전 시간 및 장소
+    // 오전 시간
     addTimeButton(
       card,
       getB(rows, "4-2"),
-      getC(rows, "4-3"),
+      "",
       "wednesday-time"
     );
 
     // 오전 인도자
-    addLeader(card, getC(rows, "4-2"));
+    addLeader(
+      card,
+      getC(rows, "4-2").replace(/^인도자\s*:\s*/, "")
+    );
 
-    // 오전 봉사 활동
-    addLine(card, getB(rows, "4-4"), "wednesday-activity");
+    // 오전 활동
+    addLine(card, getB(rows, "4-3"), "wednesday-activity");
 
     // 오전 인도자 부부
-    addPeople(card, rows, ["4-5"], "schedule-people wednesday-supervisor");
+    addPeople(card, rows, ["4-4"], "schedule-people wednesday-supervisor");
 
     // 오전 신청자
+    addPeople(card, rows, ["4-5"], "schedule-people wednesday-people");
     addPeople(card, rows, ["4-6"], "schedule-people wednesday-people");
     addPeople(card, rows, ["4-7"], "schedule-people wednesday-people");
-    addPeople(card, rows, ["4-8"], "schedule-people wednesday-people");
 
     // 오후 시간
     addTimeButton(
       card,
-      getB(rows, "4-9"),
+      getB(rows, "4-8"),
       "",
       "wednesday-time"
     );
 
     // 오후 인도자
-    addLeader(card, getC(rows, "4-9"));
+    addLeader(
+      card,
+      getC(rows, "4-8").replace(/^인도자\s*:\s*/, "")
+    );
 
-    // 오후 봉사 활동
-    addLine(card, getB(rows, "4-10"), "wednesday-activity");
+    // 오후 활동
+    addLine(card, getB(rows, "4-9"), "wednesday-activity");
 
-    // 오후 인도자
-    addPeople(card, rows, ["4-11"], "schedule-people wednesday-supervisor");
+    // 오후 인도자 부부
+    addPeople(card, rows, ["4-10"], "schedule-people wednesday-supervisor");
 
-    // 오후 신청자
+    // 양치는 방문 및 담당자
+    addPeople(card, rows, ["4-11"], "schedule-people wednesday-people");
+
+    // 마지막 행
     addPeople(card, rows, ["4-12"], "schedule-people wednesday-people");
-    addPeople(card, rows, ["4-13"], "schedule-people wednesday-people");
   }
 
 
@@ -1779,49 +1786,59 @@ addLine(card, getB(rows, "3-3"), "schedule-activity");
       ""
     );
 
-    // 오전 시간 및 장소
+    // 오전 시간
     addTimeButton(
       card,
       getB(rows, "5-2"),
-      getC(rows, "5-3"),
+      "",
       "thursday-morning"
     );
 
     // 오전 인도자
-    addLeader(card, getC(rows, "5-2"));
+    addLeader(
+      card,
+      getC(rows, "5-2").replace(/^인도자\s*:\s*/, "")
+    );
 
-    // 오전 봉사 활동
-    addLine(card, getB(rows, "5-4"), "thursday-activity");
+    // 오전 활동
+    addLine(card, getB(rows, "5-3"), "thursday-activity");
 
     // 오전 인도자 부부
-    addPeople(card, rows, ["5-5"], "schedule-people thursday-people");
+    addPeople(card, rows, ["5-4"], "schedule-people thursday-people");
 
     // 오전 신청자
+    addPeople(card, rows, ["5-5"], "schedule-people thursday-people");
     addPeople(card, rows, ["5-6"], "schedule-people thursday-people");
     addPeople(card, rows, ["5-7"], "schedule-people thursday-people");
-    addPeople(card, rows, ["5-8"], "schedule-people thursday-people");
 
     // 오후 시간
     addTimeButton(
       card,
-      getB(rows, "5-9"),
+      getB(rows, "5-8"),
       "",
       "thursday-morning"
     );
 
     // 오후 인도자
-    addLeader(card, getC(rows, "5-9"));
+    addLeader(
+      card,
+      getC(rows, "5-8").replace(/^인도자\s*:\s*/, "")
+    );
 
-    // 오후 봉사 활동
-    addLine(card, getB(rows, "5-10"), "thursday-activity");
+    // 오후 활동
+    addLine(card, getB(rows, "5-9"), "thursday-activity");
 
-    // 오후 인도자
+    // 오후 인도자 부부
+    addPeople(card, rows, ["5-10"], "schedule-people thursday-people");
+
+    // 양치는 방문 및 담당자
     addPeople(card, rows, ["5-11"], "schedule-people thursday-people");
 
-    // 오후 신청자
+    // 마지막 행
     addPeople(card, rows, ["5-12"], "schedule-people thursday-people");
-    addPeople(card, rows, ["5-13"], "schedule-people thursday-people");
   }
+
+  
 
   // 금요일
   {
